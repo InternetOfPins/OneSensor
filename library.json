@@ -1,0 +1,21 @@
+{
+  "name": "OneSensor",
+  "version": "0.1.1",
+  "description": "HAPI sensor driver components — parameterized on bus from OneBus and chip from OneChip.",
+  "keywords": ["hapi", "sensor", "ds18b20", "mpu6050", "temperature", "imu", "embedded"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/neu-rah/OneSensor"
+  },
+  "authors": {
+    "name": "Rui Azevedo",
+    "email": "ruihfazevedo@gmail.com"
+  },
+  "license": "LGPL-2.1",
+  "headers": "oneSensor/oneSensor.h",
+  "dependencies": {
+    "HAPI": "*",
+    "OneChip": "*",
+    "OneBus": "*"
+  }
+}
