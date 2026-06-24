@@ -1,6 +1,6 @@
 {
   "name": "OneSensor",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "HAPI sensor driver components — parameterized on bus from OneBus and chip from OneChip.",
   "keywords": ["hapi", "sensor", "ds18b20", "mpu6050", "temperature", "imu", "embedded"],
   "repository": {
