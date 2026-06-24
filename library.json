@@ -14,8 +14,9 @@
   "license": "LGPL-2.1",
   "headers": "oneSensor/oneSensor.h",
   "dependencies": {
-    "HAPI": "*",
-    "OneChip": "*",
-    "OneBus": "*"
+    "HAPI":          "*",
+    "OneChip":       "*",
+    "OneBus":        "*",
+    "tinyTimeUtils": "https://github.com/neu-rah/tinyTimeUtils.git"
   }
 }
