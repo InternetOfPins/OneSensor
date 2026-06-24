@@ -17,6 +17,6 @@
     "HAPI":          "*",
     "OneChip":       "*",
     "OneBus":        "*",
-    "tinyTimeUtils": "https://github.com/neu-rah/tinyTimeUtils.git"
+    "OneChip":       "https://github.com/InternetOfPins/OneChip.git"
   }
 }
