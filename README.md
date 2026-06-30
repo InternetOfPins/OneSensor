@@ -1,5 +1,7 @@
 # OneSensor
 
+**HAPI Compatibility:** Works with new Check/Apply/ApplyPack API (2026-Q2)
+
 HAPI sensor driver components — parameterized on bus and chip at compile time. Zero dynamic allocation, pure-static dispatch.
 
 Part of the [InternetOfPins](https://github.com/InternetOfPins) project family.
