@@ -26,7 +26,10 @@ namespace oneSensor {
   /// @brief MPU-6050 I2C IMU; read() returns accel/gyro/temp as raw int16 counts
   template<typename TwiMaster, uint8_t Addr = 0x68>
   struct MPU6050 {
-    struct SensorDef { SensorDef() = delete; };
+    struct SensorDef {
+      SensorDef() = delete;
+      static void begin() {}
+    };
     using Api = hapi::APIOf<SensorDef, MPU6050<TwiMaster, Addr>>;
 
     struct Reading {
