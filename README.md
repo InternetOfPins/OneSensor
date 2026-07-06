@@ -78,12 +78,6 @@ Default I2C address is `0x68` (AD0 low). Use `MPU6050<TwiMaster, 0x69>` when AD0
 
 Sensors expose `Api` as a pre-assembled `hapi::APIOf<>` type. Call static methods directly on `Api` — no object needed. Multiple sensors on the same bus coexist because each driver controls its own CS / ROM ID; they share the bus type without interference.
 
-## Dependencies
-
-- [HAPI](https://github.com/InternetOfPins/HAPI)
-- [OneBus](https://github.com/InternetOfPins/OneBus) — bus types (`OneWire`, `AvrTwiMaster`, ...)
-- [OneChip](https://github.com/InternetOfPins/OneChip) — for AVR port types used by `AvrOneWire`
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
