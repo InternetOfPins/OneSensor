@@ -43,8 +43,8 @@ namespace oneSensor {
       int16_t raw;   // signed 16-bit, 1/16 °C per LSB
       bool    ok;    // false if no device present on reset
 
-      float   tempC()  const { return raw / 16.0f; }
-      int16_t tempX16()const { return raw; }  // fixed-point access (no float)
+      [[nodiscard]] float   tempC()  const { return raw / 16.0f; }
+      [[nodiscard]] int16_t tempX16()const { return raw; }  // fixed-point access (no float)
     };
 
     template<typename O>
@@ -52,7 +52,7 @@ namespace oneSensor {
       static void begin() { OneWireBus::begin(); O::begin(); }
 
       // Send convert command; caller must wait ≥750ms before read().
-      static bool trigger() {
+      [[nodiscard]] static bool trigger() {
         if (!OneWireBus::reset()) return false;
         OneWireBus::skip();
         OneWireBus::writeByte(0x44);  // Convert T
@@ -60,7 +60,7 @@ namespace oneSensor {
       }
 
       // Read scratchpad after conversion is complete.
-      static Reading read() {
+      [[nodiscard]] static Reading read() {
         if (!OneWireBus::reset()) return { 0, false };
         OneWireBus::skip();
         OneWireBus::writeByte(0xBE);  // Read Scratchpad
@@ -72,7 +72,7 @@ namespace oneSensor {
       }
 
       // Blocking: trigger + wait + read (~750ms).
-      static Reading sample() {
+      [[nodiscard]] static Reading sample() {
         if (!trigger()) return { 0, false };
         hw::delay_ms(750);
         return read();

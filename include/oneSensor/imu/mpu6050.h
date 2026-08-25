@@ -37,9 +37,9 @@ namespace oneSensor {
       int16_t gx, gy, gz;   // gyro counts (±250°/s → 131 LSB/°/s)
       int16_t temp_raw;      // temperature raw
 
-      float accelG(int16_t v)  const { return v / 16384.0f; }
-      float gyroDps(int16_t v) const { return v / 131.0f; }
-      float tempC()            const { return temp_raw / 340.0f + 36.53f; }
+      [[nodiscard]] float accelG(int16_t v)  const { return v / 16384.0f; }
+      [[nodiscard]] float gyroDps(int16_t v) const { return v / 131.0f; }
+      [[nodiscard]] float tempC()            const { return temp_raw / 340.0f + 36.53f; }
     };
 
     template<typename O>
@@ -52,7 +52,7 @@ namespace oneSensor {
         O::begin();
       }
 
-      static Reading read() {
+      [[nodiscard]] static Reading read() {
         // Read 14 bytes starting at ACCEL_XOUT_H (0x3B): ax,ay,az,temp,gx,gy,gz
         TwiMaster::begin_write(Addr);
         TwiMaster::write_byte(0x3B);
@@ -65,7 +65,7 @@ namespace oneSensor {
         return r;
       }
 
-      static int16_t readTemp() {
+      [[nodiscard]] static int16_t readTemp() {
         TwiMaster::begin_write(Addr);
         TwiMaster::write_byte(0x41);
         TwiMaster::end_write();
