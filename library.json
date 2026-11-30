@@ -1,7 +1,7 @@
 {
   "name": "OneSensor",
   "version": "0.2.0",
-  "description": "HAPI sensor driver components — parameterized on bus from OneBus and chip from OneChip.",
+  "description": "Retired — the sensor drivers are in OneIO (https://github.com/InternetOfPins/OneIO).",
   "keywords": ["hapi", "sensor", "ds18b20", "mpu6050", "temperature", "imu", "embedded"],
   "repository": {
     "type": "git",
@@ -12,7 +12,6 @@
     "email": "ruihfazevedo@gmail.com"
   },
   "license": "LGPL-2.1",
-  "headers": "oneSensor/oneSensor.h",
   "dependencies": {
     "HAPI":          "*",
     "OneChip":       "*",
